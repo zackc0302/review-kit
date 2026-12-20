@@ -1,5 +1,7 @@
 # review-kit
 
+[![test](https://github.com/zackc0302/review-kit/actions/workflows/test.yml/badge.svg)](https://github.com/zackc0302/review-kit/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Two Claude Code skills that review a running web app the way an outside reviewer would. They measure first and then judge:
 
 - **`/ui-review`** covers the visual layer: contrast, keyboard focus, target size, reflow at 320 px, WCAG text spacing, 200% text, clipped text, bar alignment, typography, reduced motion, dark theme and phone layout. It also runs axe-core. It reports against WCAG 2.2 AA and current platform guidance, with numbered boxes on screenshots.
@@ -63,8 +65,12 @@ It can't check real devices or the on-screen keyboard. It doesn't test with scre
 python tests/run_fixture.py
 ```
 
-This serves `tests/fixture/index.html`, a page with known defects, and checks that both reviews find every one.
+This serves `tests/fixture/index.html`, a page with known defects, and checks that both reviews find every one. GitHub Actions runs it on every push and pull request.
+
+## Contributing
+
+Bug reports, false positives and new checks are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT. `engine/vendor/axe.min.js` is axe-core by Deque Systems under MPL-2.0 (see `engine/vendor/`).
+MIT, see [LICENSE](LICENSE). `engine/vendor/axe.min.js` is axe-core by Deque Systems under MPL-2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
