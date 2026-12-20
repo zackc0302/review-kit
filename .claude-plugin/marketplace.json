@@ -1,0 +1,12 @@
+{
+  "name": "review-kit",
+  "owner": { "name": "zackc0302" },
+  "metadata": { "description": "Measured UI and UX reviews for web apps, run as independent reviewers in Claude Code" },
+  "plugins": [
+    {
+      "name": "review-kit",
+      "source": "./plugins/review-kit",
+      "description": "/ui-review and /ux-review: measured, evidence-based reviews of a running web app with Playwright and axe-core"
+    }
+  ]
+}

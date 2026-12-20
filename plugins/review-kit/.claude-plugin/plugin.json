@@ -1,0 +1,8 @@
+{
+  "name": "review-kit",
+  "version": "0.1.0",
+  "description": "/ui-review and /ux-review: independent reviewers that measure a running web app (WCAG 2.2 AA, Core Web Vitals, Nielsen heuristics, AI-chat guidelines) and report with annotated screenshots",
+  "author": { "name": "zackc0302" },
+  "license": "MIT",
+  "keywords": ["ui", "ux", "accessibility", "wcag", "review", "playwright"]
+}

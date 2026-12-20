@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 0; background: #fff; color: #111 }
+  header { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 8px 12px 8px 28px; background: #f4f4f4 }
+  .faint { color: #bbb }
+  .tiny { width: 14px; height: 14px; padding: 0; border: 0; background: #ddd }
+  .name { display: block; height: 14px; line-height: 1; overflow: hidden; font-size: 16px }
+  .wide { width: 900px }
+  button:focus { outline: none }
+  .dialog { position: fixed; inset: 20% 30%; background: #fff; border: 1px solid #ccc; padding: 16px; transition: opacity 900ms }
+  .spin { animation: spin 1s linear infinite; display: inline-block }
+  @keyframes spin { to { transform: rotate(360deg) } }
+</style>
+</head>
+<body>
+<header><strong>Brand</strong><span>Account</span></header>
+<main>
+  <h1>Fixture page</h1>
+  <p class="faint" id="faint">This sentence is too faint to read.</p>
+  <button class="tiny" id="t1" aria-label="one"></button><button class="tiny" id="t2" aria-label="two"></button>
+  <span class="name" id="clip">Gregory typing</span>
+  <div class="wide" id="wide">Wide block that does not reflow.</div>
+  <input id="email" placeholder="Email">
+  <input id="pw" type="password" maxlength="12" onpaste="return false" aria-label="Password">
+  <button id="load">Load items</button>
+  <ul id="list"></ul>
+  <button id="open">Open dialog</button>
+  <button id="del">Delete everything</button>
+  <span class="spin">*</span>
+</main>
+<script>
+  document.getElementById('load').onclick = async () => {
+    try {
+      const r = await fetch('/api/items')
+      if (!r.ok) return
+      const items = await r.json()
+      document.getElementById('list').innerHTML = items.map(i => `<li>${i}</li>`).join('')
+    } catch {}
+  }
+  document.getElementById('open').onclick = () => {
+    const d = document.createElement('div')
+    d.className = 'dialog'
+    d.setAttribute('role', 'dialog')
+    d.innerHTML = '<p>Dialog body</p><button>OK</button>'
+    document.body.appendChild(d)
+  }
+</script>
+</body>
+</html>

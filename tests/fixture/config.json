@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:8765",
+  "pages": [{ "name": "fixture", "path": "/index.html" }],
+  "latency_ms": 1500,
+  "flows": [
+    { "name": "load", "start": "/index.html", "goal": "See the items", "region": "#list",
+      "steps": [{ "click": "#load" }] },
+    { "name": "dialog", "start": "/index.html", "goal": "Open and dismiss the dialog",
+      "steps": [{ "click": "#open" }] }
+  ]
+}
