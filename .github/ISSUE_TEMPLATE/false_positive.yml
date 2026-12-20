@@ -1,0 +1,33 @@
+name: False positive or missed problem
+description: A finding is wrong, or a real problem was not found
+labels: [accuracy]
+body:
+  - type: input
+    id: check
+    attributes:
+      label: Check
+      description: The check name from measurements.md, e.g. clipped-text, focus-visible, no-busy-state
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Reported, but there is no problem (false positive)
+        - Not reported, but there is a problem (missed)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The finding row or JSON, a screenshot, and why it is wrong. Remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest HTML/CSS that shows it, if you can make one.
+      render: html

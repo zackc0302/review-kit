@@ -1,0 +1,24 @@
+name: Bug report
+description: The skills or the engine crash, hang or behave wrongly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The console output or the error. Remove anything private (URLs, names, data).
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: review-kit, OS, Python, Playwright (`python -m playwright --version`), Claude Code
+    validations:
+      required: true
