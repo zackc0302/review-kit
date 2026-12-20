@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Clipped text: text past the edge of a box that scrolls is no longer reported as cut off, also when an outer frame hides overflow.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

@@ -136,7 +136,8 @@
       for (let box = el; box && box !== document.documentElement; box = box.parentElement) {
         const s = getComputedStyle(box)
         const hx = /hidden|clip/.test(s.overflowX), hy = /hidden|clip/.test(s.overflowY)
-        if (!hx && !hy) continue
+        // A box that scrolls ends the search: text past its scrolling edge can be scrolled to, so only a hidden axis cuts.
+        if (!hx && !hy && !/auto|scroll/.test(s.overflowX + s.overflowY)) continue
         if (s.webkitLineClamp && s.webkitLineClamp !== 'none') break
         const b = box.getBoundingClientRect()
         const range = document.createRange()
