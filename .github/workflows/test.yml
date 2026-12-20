@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fixture:
+    name: fixture regression test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install -r plugins/review-kit/engine/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Manifests are valid JSON
+        run: |
+          python -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python -m json.tool plugins/review-kit/.claude-plugin/plugin.json > /dev/null
+      - name: Both reviews find every planted defect
+        run: python tests/run_fixture.py
