@@ -150,7 +150,8 @@ def judge_fast(rec, flow, i, desc, where, shot):
         out.append(finding("cls", "warn", f"layout shifted {rec['cls']} after: {desc}", where, flow=flow, step=i, shot=shot))
     for a in rec["anims"]:
         d = a.get("duration")
-        if isinstance(d, (int, float)) and d > 500 and a.get("iterations") != float("inf"):
+        # Only one-off transitions: a pulse or spinner that repeats is a busy indicator, not a move to wait for.
+        if isinstance(d, (int, float)) and d > 500 and a.get("iterations") in (None, 1):
             out.append(finding("motion-duration", "warn", f"{a['target']} {a['prop'] or a['kind']} runs {d} ms (keep UI motion 100-500 ms)", where, flow=flow, step=i, shot=shot))
     for d in rec["dialogs"]:
         took = d["settled"] - d["first"]

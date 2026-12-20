@@ -17,7 +17,7 @@ EXPECT = {
 }
 NOT_EXPECTED = {"ux": {"reload-url", "flow-broken"}, "ui": {"probe-error"}}
 # Correct markup that must not be reported: (check, text in the finding's label).
-NOT_FLAGGED = {"ui": [("clipped-text", "scrolled")], "ux": []}
+NOT_FLAGGED = {"ui": [("clipped-text", "scrolled")], "ux": [("motion-duration", "pulse")]}
 
 
 def main():
@@ -31,7 +31,7 @@ def main():
             findings = json.loads((out / "findings.json").read_text(encoding="utf-8"))["findings"]
             found = {f["check"] for f in findings}
             missing = EXPECT[kind] - found
-            extra = (NOT_EXPECTED[kind] & found) | {f"{c} on {m}" for c, m in NOT_FLAGGED[kind] for f in findings if f["check"] == c and m in f.get("label", "")}
+            extra = (NOT_EXPECTED[kind] & found) | {f"{c} on {m}" for c, m in NOT_FLAGGED[kind] for f in findings if f["check"] == c and m in f.get("label", "") + f.get("note", "")}
             print(f"{kind}: found {sorted(found)}")
             if missing or extra:
                 ok = False

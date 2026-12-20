@@ -14,6 +14,8 @@
   .dialog { position: fixed; inset: 20% 30%; background: #fff; border: 1px solid #ccc; padding: 16px; transition: opacity 900ms }
   .spin { animation: spin 1s linear infinite; display: inline-block }
   @keyframes spin { to { transform: rotate(360deg) } }
+  .pulse { animation: pulse 1800ms ease-in-out 6 }
+  @keyframes pulse { 50% { opacity: .5 } }
 </style>
 </head>
 <body>
@@ -39,7 +41,7 @@
       const r = await fetch('/api/items')
       if (!r.ok) return
       const items = await r.json()
-      document.getElementById('list').innerHTML = items.map(i => `<li>${i}</li>`).join('')
+      document.getElementById('list').innerHTML = items.map(i => `<li>${i}</li>`).join('') + '<li class="pulse">Refreshing</li>'
     } catch {}
   }
   document.getElementById('open').onclick = () => {
